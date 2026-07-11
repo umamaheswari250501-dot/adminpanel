@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ironridge Supply Co.">
+<meta name="description" content="Complete your order with secure checkout.">
+<title>Checkout | Ironridge Supply Co.</title>
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('ironridge_theme');
+    var dflt = 'dark';
+    if(t === 'light' || (!t && dflt === 'light')){ document.documentElement.classList.add('light-theme'); }
+  }catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"/>
+<style>
+:root{
+  --bg:#14150f; --bg2:#1a1c15; --panel:#20221a; --panel2:#262819;
+  --olive:#4a5240; --olive-dk:#333823;
+  --brass:#c17f3e; --brass-lt:#dda05f;
+  --rust:#a13a2b;
+  --paper:#ece7d8; --paper-dim:#a9a591; --line:rgba(236,231,216,.12);
+  --shadow:rgba(0,0,0,.4);
+  --font-d:'Oswald',sans-serif; --font-b:'Inter',sans-serif; --font-m:'JetBrains Mono',monospace;
+}
+html.light-theme{
+  --bg:#f6f4ee; --bg2:#eeece2; --panel:#ffffff; --panel2:#f2f0e6;
+  --olive:#5c6b46; --olive-dk:#e4e9da;
+  --brass:#a8672f; --brass-lt:#c17f3e;
+  --rust:#a13a2b;
+  --paper:#201f17; --paper-dim:#5c5a4d; --line:rgba(32,31,23,.12);
+  --shadow:rgba(30,30,20,.1);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--paper-dim);font-family:var(--font-b);font-size:.98rem;line-height:1.7;overflow-x:hidden;transition:background .25s,color .25s;}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-d);color:var(--paper);text-transform:uppercase;letter-spacing:.5px;margin:0;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+::selection{background:var(--brass);color:#14150f;}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;}
+.small-note{font-size:.78rem;color:var(--paper-dim);}
+
+/* corner bracket signature */
+.bracket{position:relative;}
+.bracket::before,.bracket::after,.bracket i.bk1,.bracket i.bk2{content:'';position:absolute;width:22px;height:22px;border-color:var(--brass);z-index:3;}
+.bracket::before{top:8px;left:8px;border-top:2px solid var(--brass);border-left:2px solid var(--brass);}
+.bracket::after{bottom:8px;right:8px;border-bottom:2px solid var(--brass);border-right:2px solid var(--brass);}
+.bracket i.bk1{top:8px;right:8px;border-top:2px solid var(--brass);border-right:2px solid var(--brass);}
+.bracket i.bk2{bottom:8px;left:8px;border-bottom:2px solid var(--brass);border-left:2px solid var(--brass);}
+
+section{padding:90px 0;position:relative;}
+.container{max-width:1240px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--brass);margin-bottom:14px;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--brass);display:inline-block;}
+.stitle{font-size:2.4rem;font-weight:700;margin-bottom:16px;}
+.stitle span{color:var(--brass);}
+.sdesc{color:var(--paper-dim);max-width:560px;}
+.section-head{margin-bottom:50px;}
+
+.btn-brass{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--brass);color:#14150f!important;font-family:var(--font-d);font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:.86rem;padding:14px 28px;border:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:.25s;cursor:pointer;}
+.btn-brass:hover{background:var(--brass-lt);color:#14150f!important;transform:translateY(-2px);}
+.btn-brass:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:var(--paper);border:1px solid var(--line);font-family:var(--font-d);font-weight:500;text-transform:uppercase;letter-spacing:1px;font-size:.85rem;padding:13px 26px;transition:.25s;cursor:pointer;}
+.btn-outline:hover{border-color:var(--brass);color:var(--brass);}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--paper-dim);font-family:var(--font-d);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;padding:10px 18px;cursor:pointer;transition:.2s;}
+.btn-ghost:hover{border-color:var(--brass);color:var(--brass);}
+
+/* topbar */
+#topbar{background:var(--bg2);border-bottom:1px solid var(--line);font-size:.78rem;padding:9px 0;color:var(--paper-dim);}
+#topbar span{margin-right:22px;white-space:nowrap;}
+#topbar i{color:var(--brass);margin-right:6px;}
+.ffltag{background:rgba(193,127,62,.12);border:1px solid rgba(193,127,62,.35);color:var(--brass-lt);padding:3px 12px;font-family:var(--font-m);font-size:.7rem;letter-spacing:.5px;}
+.tsoc a{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--paper-dim);margin-left:6px;font-size:.72rem;transition:.2s;}
+.tsoc a:hover{border-color:var(--brass);color:var(--brass);}
+.age-notice{background:var(--bg2);text-align:center;padding:8px 0;font-size:.72rem;color:var(--paper-dim);border-bottom:1px solid var(--line);}
+.age-notice strong{color:var(--brass);}
+
+/* navbar */
+#nav{background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;z-index:999;}
+.blogo{display:flex;align-items:center;gap:12px;}
+.bico{width:44px;height:44px;background:var(--brass);display:flex;align-items:center;justify-content:center;color:#14150f;font-size:1.15rem;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);}
+.bname{font-family:var(--font-d);font-size:1.32rem;font-weight:700;color:var(--paper);line-height:1;letter-spacing:.5px;}
+.bname span{color:var(--brass);}
+.bsub{font-family:var(--font-m);font-size:.62rem;color:var(--paper-dim);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;}
+.navbar-nav .nav-link{color:var(--paper-dim)!important;font-family:var(--font-d);font-size:.86rem;letter-spacing:1px;text-transform:uppercase;font-weight:500;padding:8px 16px!important;transition:.2s;}
+.navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:var(--brass)!important;}
+.navicon-btn{background:transparent;border:1px solid var(--line);width:40px;height:40px;color:var(--paper-dim);margin-right:6px;transition:.2s;position:relative;}
+.navicon-btn:hover{border-color:var(--brass);color:var(--brass);}
+.navicon-btn .badge-count{position:absolute;top:-7px;right:-7px;background:var(--rust);color:#fff;font-family:var(--font-m);font-size:.62rem;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.nav-cta{background:var(--brass);color:#14150f!important;padding:11px 22px!important;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);}
+.nav-cta:hover{background:var(--brass-lt)!important;color:#14150f!important;}
+
+/* search overlay */
+#searchOv{position:fixed;inset:0;background:color-mix(in srgb, var(--bg) 96%, transparent);z-index:1200;display:none;align-items:flex-start;justify-content:center;padding-top:9vh;}
+#searchOv.show{display:flex;}
+.sovclose{position:absolute;top:28px;right:32px;background:transparent;border:1px solid var(--line);color:var(--paper);width:42px;height:42px;}
+.sovbox{width:100%;max-width:640px;padding:0 20px;}
+.sovbox h4{text-align:center;margin-bottom:26px;font-size:1.5rem;}
+.sovinput{display:flex;border-bottom:2px solid var(--brass);padding-bottom:12px;}
+.sovinput input{flex:1;background:transparent;border:none;color:var(--paper);font-family:var(--font-d);font-size:1.2rem;outline:none;}
+.sovinput button{background:transparent;border:none;color:var(--brass);font-size:1.2rem;}
+.sovcats{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0;}
+.sovcat{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 14px;font-size:.8rem;color:var(--paper-dim);cursor:pointer;transition:.2s;}
+.sovcat.active,.sovcat:hover{border-color:var(--brass);color:var(--brass-lt);}
+.sovtrend p{font-family:var(--font-m);font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--paper-dim);margin-bottom:10px;}
+.ttag2{display:inline-block;border:1px solid var(--line);padding:5px 12px;font-size:.76rem;margin:0 8px 8px 0;color:var(--paper-dim);cursor:pointer;}
+.ttag2:hover{border-color:var(--brass);color:var(--brass);}
+
+/* theme toggle */
+.theme-toggle{background:transparent;border:1px solid var(--line);width:40px;height:40px;color:var(--paper-dim);margin-right:6px;transition:.2s;}
+.theme-toggle:hover{border-color:var(--brass);color:var(--brass);}
+
+/* hero */
+#hero{background:radial-gradient(ellipse at 75% 20%, var(--panel2) 0%, var(--bg) 62%);padding-top:60px;overflow:hidden;}
+.hbgtxt{position:absolute;top:6%;left:50%;transform:translateX(-50%);font-family:var(--font-d);font-weight:700;font-size:15vw;color:var(--paper);opacity:.025;white-space:nowrap;z-index:0;letter-spacing:10px;}
+.hbadge{display:inline-flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:9px 18px;font-family:var(--font-m);font-size:.74rem;color:var(--paper-dim);margin-bottom:24px;}
+.hbadge i{color:var(--brass);}
+.htitle{font-size:3.4rem;font-weight:700;line-height:1.08;margin-bottom:22px;}
+.htitle span{color:var(--brass);}
+.hdesc{font-size:1.02rem;color:var(--paper-dim);max-width:480px;margin-bottom:30px;}
+.hstats{margin-top:40px;border-top:1px solid var(--line);padding-top:26px;}
+.hstat .snum{display:block;font-family:var(--font-d);font-size:1.9rem;font-weight:700;color:var(--paper);}
+.hstat .snum em{color:var(--brass);font-style:normal;}
+.hstat small{font-family:var(--font-m);font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--paper-dim);}
+.sdiv{width:1px;background:var(--line);}
+.hheroimg{position:relative;}
+.hheroimg img{width:100%;border:1px solid var(--line);}
+.fcard{position:absolute;background:var(--panel2);border:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 40px var(--shadow);}
+.fc1{top:6%;left:-8%;} .fc2{bottom:22%;right:-6%;} .fc3{bottom:-4%;left:10%;}
+.fcoi{width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.fcoi.r{background:rgba(161,58,43,.18);color:var(--rust);}
+.fcoi.y{background:rgba(193,127,62,.18);color:var(--brass);}
+.fcoi.g{background:rgba(74,82,64,.4);color:#9db38a;}
+.fcnum{display:block;font-family:var(--font-d);font-size:1rem;font-weight:600;color:var(--paper);}
+.fcsm{display:block;font-size:.72rem;color:var(--paper-dim);}
+
+/* marquee */
+.mqsec{background:var(--brass);overflow:hidden;padding:14px 0;white-space:nowrap;}
+.mqtrack{display:inline-flex;animation:mq 32s linear infinite;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.mqitem{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#14150f;font-size:.9rem;padding:0 26px;}
+.mqitem i{font-size:.4rem;}
+
+/* category */
+.catcard{background:var(--panel);border:1px solid var(--line);padding:20px;text-align:center;cursor:pointer;transition:.25s;}
+.catcard:hover,.catcard.active{border-color:var(--brass);transform:translateY(-4px);}
+.catimg{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:14px;background:var(--panel2);}
+.catnm{font-family:var(--font-d);font-size:.92rem;font-weight:600;color:var(--paper);text-transform:uppercase;}
+.catct{font-family:var(--font-m);font-size:.7rem;color:var(--brass);margin-top:4px;}
+
+/* about */
+.astack{position:relative;}
+.amain img{width:100%;border:1px solid var(--line);}
+.asm{position:absolute;bottom:-30px;right:-30px;width:46%;border:5px solid var(--bg);}
+.asm img{width:100%;}
+.aexp{position:absolute;top:-24px;left:-24px;background:var(--brass);color:#14150f;padding:20px;z-index:4;text-align:center;}
+.aexp .anum{display:block;font-family:var(--font-d);font-size:1.7rem;font-weight:700;}
+.aexp small{font-size:.68rem;text-transform:uppercase;letter-spacing:.5px;}
+.fti{display:flex;gap:16px;margin-bottom:22px;}
+.ftico{width:48px;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.ftico.r{background:rgba(161,58,43,.18);color:var(--rust);}
+.ftico.y{background:rgba(193,127,62,.18);color:var(--brass);}
+.ftico.g{background:rgba(74,82,64,.45);color:#9db38a;}
+.fti h6{font-size:.98rem;margin-bottom:5px;text-transform:none;}
+.fti p{font-size:.85rem;margin:0;}
+
+/* deal / countdown */
+#deal{background:var(--panel);}
+.spbg{position:absolute;inset:0;background:linear-gradient(120deg,var(--olive-dk),transparent 60%);opacity:.5;pointer-events:none;}
+.sptag{display:inline-flex;align-items:center;gap:8px;background:var(--rust);color:#fff;font-family:var(--font-m);font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;padding:7px 16px;margin-bottom:20px;}
+.sptitle{font-size:2.6rem;font-weight:700;line-height:1.12;margin-bottom:18px;}
+.sptitle span{color:var(--brass);}
+.spdesc{max-width:440px;margin-bottom:26px;color:var(--paper-dim);}
+.cdwrap{display:flex;gap:14px;margin-bottom:30px;}
+.cditem{background:var(--bg2);border:1px solid var(--line);width:78px;text-align:center;padding:14px 0;}
+.cdnum{display:block;font-family:var(--font-m);font-size:1.6rem;font-weight:700;color:var(--brass);}
+.cdlbl{font-size:.65rem;text-transform:uppercase;letter-spacing:1px;color:var(--paper-dim);}
+.spimgw{position:relative;}
+.spimgw img{width:100%;border:1px solid var(--line);}
+.sppbdg{position:absolute;top:20px;right:20px;background:var(--bg);border:1px solid var(--brass);padding:10px 16px;text-align:center;z-index:3;}
+.sppbdg .old{display:block;font-family:var(--font-m);font-size:.8rem;color:var(--paper-dim);text-decoration:line-through;}
+.sppbdg .np{display:block;font-family:var(--font-m);font-size:1.2rem;font-weight:700;color:var(--brass);}
+
+/* gallery */
+.ggrid{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,220px);gap:12px;}
+.gitem{position:relative;overflow:hidden;cursor:pointer;}
+.gitem:nth-child(1){grid-column:span 3;grid-row:span 2;}
+.gitem:nth-child(2){grid-column:span 3;grid-row:span 1;}
+.gitem:nth-child(3){grid-column:span 3;grid-row:span 1;}
+.gitem:nth-child(4){grid-column:span 2;grid-row:span 1;}
+.gitem:nth-child(5){grid-column:span 4;grid-row:span 1;}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+.gitem:hover img{transform:scale(1.06);}
+.gover{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,21,15,.88) 15%,transparent 55%);display:flex;align-items:flex-end;padding:18px;transition:.3s;}
+.gitem:hover .gover{background:linear-gradient(to top,rgba(20,21,15,.94) 25%,transparent 65%);}
+.gover span{font-family:var(--font-d);font-size:.95rem;color:var(--paper);text-transform:uppercase;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+@media (max-width:767px){.ggrid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;}.gitem,.gitem:nth-child(n){grid-column:span 1;grid-row:span 1;height:200px;}}
+
+#galPop{position:fixed;inset:0;background:rgba(10,11,7,.95);z-index:1300;display:none;align-items:center;justify-content:center;padding:20px;}
+#galPop.show{display:flex;}
+.gpbox{max-width:760px;width:100%;position:relative;}
+.gpclose{position:absolute;top:-46px;right:0;background:transparent;border:1px solid var(--line);color:var(--paper);width:38px;height:38px;}
+.gpbox img{width:100%;border:1px solid var(--line);}
+.gpcap{padding:18px 0;}
+.gpcap h5{font-size:1.15rem;margin-bottom:8px;}
+.gpnav{display:flex;justify-content:space-between;margin-top:14px;}
+.gpnav button{background:transparent;border:1px solid var(--line);color:var(--paper-dim);font-family:var(--font-d);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;padding:9px 18px;}
+.gpnav button:hover{border-color:var(--brass);color:var(--brass);}
+
+/* history timeline */
+.timeline{position:relative;max-width:900px;margin:0 auto;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);}
+.tli{display:flex;align-items:center;margin-bottom:50px;position:relative;}
+.tl-left,.tl-right{width:46%;}
+.tl-left{text-align:right;padding-right:36px;}
+.tl-right{padding-left:36px;margin-left:auto;visibility:hidden;}
+.tli:nth-child(even) .tl-left{visibility:hidden;}
+.tli:nth-child(even) .tl-right{visibility:visible;text-align:left;}
+.tl-center{position:absolute;left:50%;transform:translateX(-50%);}
+.tldot{width:14px;height:14px;background:var(--brass);border:3px solid var(--bg2);box-shadow:0 0 0 2px var(--brass);}
+.tlyear{font-family:var(--font-m);color:var(--brass);font-size:.85rem;letter-spacing:1px;margin-bottom:6px;}
+.tli h5{font-size:1.1rem;margin-bottom:8px;}
+.tli p{font-size:.85rem;margin:0;}
+@media (max-width:767px){.timeline::before{left:14px;}.tl-left,.tl-right{width:100%;text-align:left!important;padding-left:36px;padding-right:0;visibility:visible!important;}.tl-center{left:14px;}}
+
+/* team */
+.tmcard{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.25s;}
+.tmcard:hover{border-color:var(--brass);transform:translateY(-4px);}
+.tmimg{position:relative;aspect-ratio:3/4;overflow:hidden;}
+.tmimg img{width:100%;height:100%;object-fit:cover;}
+.tmsoc{position:absolute;bottom:-50px;left:0;right:0;display:flex;justify-content:center;gap:8px;padding:14px;background:rgba(20,21,15,.85);transition:.3s;}
+.tmcard:hover .tmsoc{bottom:0;}
+.tmsoc a{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--paper);font-size:.78rem;}
+.tmsoc a:hover{border-color:var(--brass);color:var(--brass);}
+.tmbody{padding:20px;text-align:center;}
+.tmnm{font-family:var(--font-d);font-size:1.05rem;font-weight:600;color:var(--paper);}
+.tmrole{font-family:var(--font-m);font-size:.72rem;color:var(--brass);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+.tmexp{font-size:.76rem;color:var(--paper-dim);margin-top:6px;}
+
+/* hours strip */
+.hrscard{background:var(--panel);border:1px solid var(--line);padding:30px;height:100%;}
+.hrsrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);}
+.hrsrow:last-child{border-bottom:none;}
+.hrsday{font-family:var(--font-d);font-size:.85rem;color:var(--paper);}
+.hrstime{font-family:var(--font-m);font-size:.8rem;color:var(--paper-dim);}
+.hdot{width:8px;height:8px;border-radius:50%;background:#6b7a5a;}
+.hrscta{background:var(--brass);padding:34px 26px;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:center;}
+.hrscta h4{color:#14150f;margin-bottom:8px;}
+.hrscta p{color:rgba(20,21,15,.75);font-size:.85rem;margin-bottom:18px;}
+.btnw{display:inline-block;background:#14150f;color:var(--brass-lt)!important;font-family:var(--font-d);font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:.82rem;padding:12px 22px;}
+
+/* testimonials */
+.tescard{background:var(--panel);border:1px solid var(--line);padding:34px;height:100%;}
+.tesq{font-family:var(--font-d);font-size:3rem;color:var(--brass);line-height:.6;margin-bottom:10px;}
+.tess{color:var(--brass);font-size:.8rem;margin-bottom:14px;}
+.testxt{font-size:.9rem;color:var(--paper-dim);margin-bottom:22px;}
+.tesauth{display:flex;align-items:center;gap:14px;}
+.tesauth img{width:46px;height:46px;object-fit:cover;border:1px solid var(--line);}
+.tesnm{font-family:var(--font-d);font-size:.92rem;color:var(--paper);}
+.tesrl{font-size:.74rem;color:var(--brass);}
+.swiper-pagination-bullet{background:var(--paper-dim);opacity:.5;}
+.swiper-pagination-bullet-active{background:var(--brass);opacity:1;}
+
+/* blog / field notes */
+.blcard{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.25s;height:100%;}
+.blcard:hover{border-color:var(--brass);transform:translateY(-4px);}
+.blimg{position:relative;aspect-ratio:16/10;overflow:hidden;}
+.blimg img{width:100%;height:100%;object-fit:cover;}
+.bldatebdg{position:absolute;top:14px;left:14px;background:var(--brass);color:#14150f;text-align:center;padding:8px 12px;line-height:1.1;}
+.bldatebdg .bd{display:block;font-family:var(--font-d);font-weight:700;font-size:1.1rem;}
+.bldatebdg .bm{display:block;font-size:.62rem;text-transform:uppercase;}
+.blbody{padding:22px;}
+.bltag{font-family:var(--font-m);font-size:.68rem;color:var(--brass);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;}
+.bltit a{font-family:var(--font-d);font-size:1.08rem;font-weight:600;color:var(--paper);line-height:1.3;display:block;margin-bottom:12px;}
+.bltit a:hover{color:var(--brass);}
+.blmeta{display:flex;gap:16px;font-size:.75rem;margin-bottom:14px;}
+.blmeta i{color:var(--brass);margin-right:5px;}
+.blmore{font-family:var(--font-d);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--brass);}
+
+/* newsletter */
+.nlw h2{color:var(--paper);font-size:2rem;margin-bottom:14px;}
+.nlw h2 span{color:var(--brass);}
+.nl-form-wrap{display:flex;max-width:480px;margin:0 auto;border:1px solid var(--line);background:var(--bg2);}
+.nlinput{flex:1;background:transparent;border:none;padding:16px 18px;color:var(--paper);font-family:var(--font-b);outline:none;}
+.nlbtn{background:var(--brass);border:none;color:#14150f;font-family:var(--font-d);font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:.82rem;padding:0 24px;cursor:pointer;}
+.nlbtn:hover{background:var(--brass-lt);}
+
+/* shop filters + grid */
+.shop-layout{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:start;}
+@media (max-width:900px){.shop-layout{grid-template-columns:1fr;}}
+.filter-panel{background:var(--panel);border:1px solid var(--line);padding:26px;position:sticky;top:100px;}
+.filter-group{margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line);}
+.filter-group:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.filter-title{font-family:var(--font-d);font-size:.9rem;color:var(--paper);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
+.filter-chk{display:flex;align-items:center;gap:10px;font-size:.85rem;margin-bottom:10px;cursor:pointer;color:var(--paper-dim);}
+.filter-chk input{accent-color:var(--brass);width:15px;height:15px;}
+.filter-chk .fcount{margin-left:auto;font-family:var(--font-m);font-size:.72rem;color:var(--paper-dim);opacity:.7;}
+.price-inputs{display:flex;gap:10px;align-items:center;}
+.price-inputs input{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--paper);padding:8px 10px;font-family:var(--font-m);font-size:.82rem;}
+.shop-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:28px;}
+.result-count{font-size:.85rem;color:var(--paper-dim);}
+.sort-select{background:var(--panel);border:1px solid var(--line);color:var(--paper);font-family:var(--font-d);font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;}
+.pagination{display:flex;justify-content:center;gap:8px;margin-top:44px;}
+.pagination button{width:38px;height:38px;background:var(--panel);border:1px solid var(--line);color:var(--paper-dim);font-family:var(--font-m);}
+.pagination button.active,.pagination button:hover{border-color:var(--brass);color:var(--brass);}
+.filtbtn{background:transparent;border:1px solid var(--line);color:var(--paper-dim);font-family:var(--font-d);font-size:.82rem;text-transform:uppercase;letter-spacing:1px;padding:9px 20px;margin:0 5px 10px;transition:.2s;cursor:pointer;}
+.filtbtn.active,.filtbtn:hover{background:var(--brass);border-color:var(--brass);color:#14150f;}
+
+/* product card */
+.pcard{background:var(--panel);border:1px solid var(--line);transition:.25s;height:100%;display:flex;flex-direction:column;}
+.pcard:hover{border-color:var(--brass);transform:translateY(-4px);}
+.pimg{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--panel2);}
+.pimg img{width:100%;height:100%;object-fit:cover;}
+.pimg a{display:block;height:100%;}
+.pbdg{position:absolute;top:14px;left:14px;background:var(--rust);color:#fff;font-family:var(--font-m);font-size:.66rem;text-transform:uppercase;letter-spacing:1px;padding:5px 10px;z-index:3;}
+.pbdg.new{background:var(--olive);}
+.pwish{position:absolute;top:14px;right:14px;width:34px;height:34px;background:color-mix(in srgb, var(--bg) 70%, transparent);border:1px solid var(--line);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:.85rem;z-index:3;cursor:pointer;transition:.2s;}
+.pwish:hover,.pwish.active{border-color:var(--rust);color:var(--rust);}
+.pwish.active i{font-weight:900;}
+.pbody{padding:22px;display:flex;flex-direction:column;flex:1;}
+.pcat{font-family:var(--font-m);font-size:.68rem;color:var(--brass);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;}
+.ptit{font-family:var(--font-d);font-size:1.08rem;font-weight:600;color:var(--paper);margin-bottom:8px;}
+.ptit a{color:var(--paper);}
+.ptit a:hover{color:var(--brass);}
+.pdesc{font-size:.82rem;margin-bottom:16px;}
+.pfoot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line);margin-top:auto;}
+.pprice{font-family:var(--font-m);font-size:1.05rem;font-weight:700;color:var(--paper);}
+.pprice small{color:var(--paper-dim);text-decoration:line-through;font-weight:400;font-size:.78rem;margin-left:6px;}
+.pstars{font-size:.7rem;color:var(--brass);}
+.padd{background:var(--brass);border:none;width:38px;height:38px;color:#14150f;font-size:.9rem;transition:.2s;cursor:pointer;}
+.padd:hover{background:var(--brass-lt);}
+
+/* breadcrumb */
+.breadcrumb-bar{background:var(--bg2);border-bottom:1px solid var(--line);padding:16px 0;}
+.bc-list{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--paper-dim);flex-wrap:wrap;}
+.bc-list a{color:var(--paper-dim);} .bc-list a:hover{color:var(--brass);}
+.bc-list i{font-size:.6rem;}
+.bc-list .cur{color:var(--brass);}
+
+/* product detail */
+.pd-gallery{display:flex;flex-direction:column;gap:12px;}
+.pd-main{aspect-ratio:1;border:1px solid var(--line);overflow:hidden;background:var(--panel2);}
+.pd-main img{width:100%;height:100%;object-fit:cover;}
+.pd-thumbs{display:flex;gap:10px;}
+.pd-thumbs img{width:76px;height:76px;object-fit:cover;border:1px solid var(--line);cursor:pointer;opacity:.6;transition:.2s;}
+.pd-thumbs img.active,.pd-thumbs img:hover{opacity:1;border-color:var(--brass);}
+.pd-cat{font-family:var(--font-m);font-size:.75rem;color:var(--brass);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;}
+.pd-title{font-size:1.9rem;font-weight:700;margin-bottom:12px;}
+.pd-rating{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:.85rem;}
+.pd-rating .stars{color:var(--brass);}
+.pd-price{font-family:var(--font-m);font-size:2rem;font-weight:700;color:var(--paper);margin-bottom:16px;}
+.pd-price small{color:var(--paper-dim);text-decoration:line-through;font-weight:400;font-size:1.1rem;margin-left:12px;}
+.pd-price .save{display:inline-block;background:rgba(161,58,43,.15);color:var(--rust);font-family:var(--font-m);font-size:.7rem;padding:4px 10px;margin-left:12px;vertical-align:middle;}
+.pd-desc{margin-bottom:22px;font-size:.92rem;}
+.pd-stock{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-bottom:22px;color:#7fae62;}
+.pd-stock .dot{width:8px;height:8px;border-radius:50%;background:#7fae62;}
+.pd-qty-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;}
+.qty-stepper{display:flex;align-items:center;border:1px solid var(--line);}
+.qty-stepper button{width:40px;height:44px;background:transparent;border:none;color:var(--paper);font-size:1rem;cursor:pointer;}
+.qty-stepper button:hover{color:var(--brass);}
+.qty-stepper span{width:44px;text-align:center;font-family:var(--font-m);color:var(--paper);}
+.pd-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px;}
+.pd-actions .btn-brass,.pd-actions .btn-outline{flex:1;min-width:160px;}
+.wish-toggle{width:52px;height:52px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:transparent;color:var(--paper-dim);cursor:pointer;transition:.2s;}
+.wish-toggle:hover,.wish-toggle.active{border-color:var(--rust);color:var(--rust);}
+.pd-meta-list{display:flex;flex-direction:column;gap:10px;font-size:.85rem;border-top:1px solid var(--line);padding-top:20px;}
+.pd-meta-list div{display:flex;justify-content:space-between;}
+.pd-meta-list strong{color:var(--paper);font-weight:500;}
+
+/* tabs */
+.pd-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:60px 0 30px;}
+.pd-tab-btn{background:transparent;border:none;color:var(--paper-dim);font-family:var(--font-d);text-transform:uppercase;letter-spacing:1px;font-size:.9rem;padding:14px 22px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.pd-tab-btn.active{color:var(--brass);border-color:var(--brass);}
+.pd-tab-panel{display:none;}
+.pd-tab-panel.active{display:block;}
+.spec-table{width:100%;border-collapse:collapse;}
+.spec-table tr{border-bottom:1px solid var(--line);}
+.spec-table td{padding:12px 10px;font-size:.88rem;}
+.spec-table td:first-child{color:var(--paper);font-weight:500;width:220px;}
+
+/* reviews */
+.review-summary{display:flex;gap:44px;flex-wrap:wrap;margin-bottom:36px;}
+.rev-score{text-align:center;}
+.rev-score .num{font-family:var(--font-d);font-size:3.2rem;font-weight:700;color:var(--paper);line-height:1;}
+.rev-score .stars{color:var(--brass);margin:8px 0;}
+.rev-bars{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px;justify-content:center;}
+.rev-bar-row{display:flex;align-items:center;gap:10px;font-size:.8rem;}
+.rev-bar-row span:first-child{width:44px;color:var(--paper-dim);}
+.rev-bar-track{flex:1;height:7px;background:var(--bg2);}
+.rev-bar-fill{height:100%;background:var(--brass);}
+.review-card{border-bottom:1px solid var(--line);padding:22px 0;}
+.review-card:last-child{border-bottom:none;}
+.rev-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;}
+.rev-name{font-family:var(--font-d);color:var(--paper);font-size:.95rem;}
+.rev-date{font-size:.75rem;color:var(--paper-dim);}
+.rev-stars{color:var(--brass);font-size:.78rem;margin-bottom:8px;}
+.review-form{background:var(--panel);border:1px solid var(--line);padding:28px;margin-top:30px;}
+.star-picker{display:flex;gap:6px;font-size:1.3rem;color:var(--line);margin-bottom:16px;cursor:pointer;}
+.star-picker i.on{color:var(--brass);}
+
+/* similar products handled via .pcard grid reuse */
+
+/* cart page */
+.cart-table{width:100%;border-collapse:collapse;}
+.cart-table th{text-align:left;font-family:var(--font-d);font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--paper-dim);padding:0 10px 14px;border-bottom:1px solid var(--line);}
+.cart-row td{padding:20px 10px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.cart-prod{display:flex;align-items:center;gap:16px;}
+.cart-prod img{width:76px;height:76px;object-fit:cover;border:1px solid var(--line);}
+.cart-prod-name{font-family:var(--font-d);color:var(--paper);font-size:.95rem;margin-bottom:4px;}
+.cart-prod-cat{font-size:.75rem;color:var(--brass);}
+.cart-remove{background:transparent;border:none;color:var(--paper-dim);cursor:pointer;font-size:1rem;}
+.cart-remove:hover{color:var(--rust);}
+.order-summary{background:var(--panel);border:1px solid var(--line);padding:28px;position:sticky;top:100px;}
+.os-row{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:14px;}
+.os-row.total{font-family:var(--font-d);font-size:1.15rem;color:var(--paper);border-top:1px solid var(--line);padding-top:16px;margin-top:6px;}
+.promo-row{display:flex;gap:8px;margin:20px 0;}
+.promo-row input{flex:1;background:var(--bg2);border:1px solid var(--line);color:var(--paper);padding:10px 12px;font-size:.85rem;}
+.empty-state{text-align:center;padding:80px 20px;}
+.empty-state i{font-size:3rem;color:var(--line);margin-bottom:20px;}
+
+/* checkout */
+.checkout-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start;}
+@media (max-width:900px){.checkout-grid{grid-template-columns:1fr;}}
+.co-step{background:var(--panel);border:1px solid var(--line);padding:30px;margin-bottom:24px;}
+.co-step h5{font-size:1.05rem;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.co-step h5 .stepnum{width:28px;height:28px;background:var(--brass);color:#14150f;display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-size:.8rem;border-radius:50%;}
+.flbl{font-family:var(--font-m);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--paper-dim);display:block;margin-bottom:8px;}
+.fctrl{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--paper);padding:12px 14px;font-family:var(--font-b);outline:none;}
+.fctrl:focus{border-color:var(--brass);}
+.pay-methods{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+.pay-method{border:1px solid var(--line);padding:16px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:.2s;}
+.pay-method.active{border-color:var(--brass);background:rgba(193,127,62,.06);}
+.pay-method input{accent-color:var(--brass);width:16px;height:16px;}
+.pay-method i{font-size:1.2rem;color:var(--brass);width:26px;text-align:center;}
+.pay-fields{display:none;margin-top:6px;padding-top:16px;border-top:1px solid var(--line);}
+.pay-fields.show{display:block;}
+.ffl-note{background:rgba(193,127,62,.08);border:1px solid rgba(193,127,62,.3);padding:16px 18px;font-size:.85rem;color:var(--paper-dim);display:flex;gap:12px;margin-bottom:20px;}
+.ffl-note i{color:var(--brass);font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+.order-item-row{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:10px;gap:10px;}
+.order-item-row .qi{color:var(--paper-dim);}
+.co-success{text-align:center;padding:70px 20px;}
+.co-success i{font-size:4rem;color:#7fae62;margin-bottom:24px;}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel);border:1px solid var(--brass);color:var(--paper);padding:14px 24px;display:flex;align-items:center;gap:12px;font-size:.88rem;z-index:2000;opacity:0;visibility:hidden;transition:.3s;box-shadow:0 10px 30px var(--shadow);}
+#toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+#toast i{color:var(--brass);}
+
+/* footer */
+footer{background:var(--bg2);padding:70px 0 0;border-top:1px solid var(--line);}
+.fnm{font-family:var(--font-d);font-size:1.7rem;font-weight:700;color:var(--paper);margin-bottom:16px;}
+.fnm span{color:var(--brass);}
+.fdesc{font-size:.85rem;max-width:320px;}
+.fsoc{display:flex;gap:8px;margin-top:18px;}
+.fsoc a{width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--paper);}
+.fsoc a:hover{border-color:var(--brass);color:var(--brass);}
+.ftit{font-family:var(--font-d);font-size:1rem;color:var(--paper);text-transform:uppercase;letter-spacing:1px;margin-bottom:22px;}
+.flinks li{margin-bottom:12px;list-style:none;font-size:.86rem;}
+.flinks a{display:flex;align-items:center;gap:8px;color:var(--paper-dim);}
+.flinks a i{font-size:.6rem;color:var(--brass);}
+.flinks a:hover{color:var(--brass);}
+.fci{display:flex;gap:12px;margin-bottom:16px;font-size:.85rem;}
+.fciico{width:34px;height:34px;flex-shrink:0;background:rgba(193,127,62,.15);color:var(--brass);display:flex;align-items:center;justify-content:center;font-size:.8rem;}
+.fciinfo strong{display:block;color:var(--paper);font-size:.8rem;}
+.fbot{border-top:1px solid var(--line);margin-top:50px;padding:22px 0;font-size:.78rem;}
+.fbot a{color:var(--brass);margin-left:14px;}
+
+/* contact */
+.ctdark{background:var(--panel);border:1px solid var(--line);padding:36px;height:100%;}
+.ctitem{display:flex;gap:14px;margin-bottom:20px;}
+.cticon{width:44px;height:44px;flex-shrink:0;background:rgba(193,127,62,.15);color:var(--brass);display:flex;align-items:center;justify-content:center;}
+.ctinfo strong{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--paper-dim);}
+.ctinfo span{font-size:.87rem;color:var(--paper);}
+.ctsocrow{display:flex;gap:8px;margin-top:6px;}
+.ctsocrow a{width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--paper);}
+.ctsocrow a:hover{border-color:var(--brass);color:var(--brass);}
+.fcard2{background:var(--panel);border:1px solid var(--line);padding:34px;}
+.sucmsg{display:none;align-items:center;gap:12px;background:rgba(74,82,64,.25);border:1px solid var(--olive);padding:16px;margin-top:16px;}
+.sucmsg.show{display:flex;}
+.sucmsg i{color:#7fae62;font-size:1.4rem;}
+.sucmsg p{margin:0;font-size:.85rem;color:var(--paper);}
+
+/* misc */
+#btt{position:fixed;bottom:26px;right:26px;width:46px;height:46px;background:var(--brass);border:none;color:#14150f;font-size:1rem;z-index:500;opacity:0;visibility:hidden;transition:.3s;cursor:pointer;}
+#btt.show{opacity:1;visibility:visible;}
+
+@media (max-width:991px){
+  .htitle{font-size:2.4rem;}
+  section{padding:60px 0;}
+  .fc1,.fc2,.fc3{position:static;margin-top:14px;}
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="age-notice">Licensed Federal Firearms Dealer (FFL) &middot; <strong>All firearm purchases require in-store background check &amp; local pickup</strong></div>
+
+<div id="topbar">
+   <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+         <div class="d-flex flex-wrap">
+            <span><i class="fas fa-phone-alt"></i>+1 (800) 552-4790</span>
+            <span><i class="fas fa-envelope"></i>orders@ironridgesupply.com</span>
+            <span><i class="fas fa-map-marker-alt"></i>118 Foundry Road, Amarillo, TX</span>
+         </div>
+         <div class="d-flex align-items-center gap-3">
+            <span class="ffltag"><i class="fas fa-shield-halved me-1"></i>FFL #6-75-01234</span>
+            <div class="tsoc">
+               <a href="#"><i class="fab fa-facebook-f"></i></a>
+               <a href="#"><i class="fab fa-instagram"></i></a>
+               <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<nav class="navbar navbar-expand-lg" id="nav">
+   <div class="container">
+      <a class="navbar-brand" href="index-dark.html">
+         <div class="blogo">
+            <div class="bico"><i class="fas fa-crosshairs"></i></div>
+            <div>
+               <div class="bname">IRON<span>RIDGE</span></div>
+               <div class="bsub">Supply Co. Est. 2011</div>
+            </div>
+         </div>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+      <i class="fas fa-bars" style="color:var(--brass);font-size:1.35rem;"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navmenu">
+         <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index-dark.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="index-dark.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link active" href="cart.html">Cart</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+         </ul>
+         <div class="d-flex align-items-center gap-1">
+            <button class="theme-toggle" id="themeToggle" title="Toggle light / dark"><i class="fas fa-sun"></i></button>
+            <button class="navicon-btn" id="navSearchBtn" title="Search"><i class="fas fa-search"></i></button>
+            <a href="shop.html?view=wishlist" class="navicon-btn" title="Wishlist" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">
+               <i class="fas fa-heart"></i><span class="badge-count js-wish-count" style="display:none;">0</span>
+            </a>
+            <a href="cart.html" class="navicon-btn" title="Cart" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">
+               <i class="fas fa-bag-shopping"></i><span class="badge-count js-cart-count" style="display:none;">0</span>
+            </a>
+            <a href="shop.html" class="nav-link nav-cta"><i class="fas fa-bag-shopping me-1"></i>Shop Now</a>
+         </div>
+      </div>
+   </div>
+</nav>
+
+<div id="searchOv">
+   <button class="sovclose" id="searchClose"><i class="fas fa-times"></i></button>
+   <div class="sovbox">
+      <h4>What are you gearing up for?</h4>
+      <div class="sovinput">
+         <input type="text" id="searchInput" placeholder="Search rifles, optics, ammo, apparel..." autocomplete="off"/>
+         <button><i class="fas fa-search"></i></button>
+      </div>
+      <div class="sovcats">
+         <div class="sovcat active" data-cat="all">All Products</div>
+         <div class="sovcat" data-cat="rifles">Rifles</div>
+         <div class="sovcat" data-cat="handguns">Handguns</div>
+         <div class="sovcat" data-cat="optics">Optics</div>
+         <div class="sovcat" data-cat="ammo">Ammunition</div>
+         <div class="sovcat" data-cat="apparel">Apparel</div>
+         <div class="sovcat" data-cat="accessories">Accessories</div>
+      </div>
+      <div class="sovtrend">
+         <p><i class="fas fa-fire me-1"></i>Trending Searches</p>
+         <span class="ttag2">Red Dot Sights</span>
+         <span class="ttag2">Plate Carriers</span>
+         <span class="ttag2">9mm Ammo</span>
+         <span class="ttag2">Range Bags</span>
+         <span class="ttag2">Cleaning Kits</span>
+         <span class="ttag2">Holsters</span>
+      </div>
+   </div>
+</div>
+
+<div class="breadcrumb-bar">
+   <div class="container">
+      <div class="bc-list"><a href="index-dark.html">Home</a><i class="fas fa-chevron-right"></i><a href="cart.html">Cart</a><i class="fas fa-chevron-right"></i><span class="cur">Checkout</span></div>
+   </div>
+</div>
+
+<section style="padding-top:50px;">
+   <div class="container">
+      <div class="eyebrow">Checkout</div>
+      <h2 class="stitle mb-5">Complete Your Order</h2>
+
+      <div id="coFull">
+         <div class="checkout-grid">
+            <div>
+               <div class="co-step">
+                  <h5><span class="stepnum">1</span>Contact &amp; Shipping Details</h5>
+                  <div class="row g-3">
+                     <div class="col-md-6"><label class="flbl">Full Name *</label><input type="text" class="fctrl" id="ckName" placeholder="John Doe"/></div>
+                     <div class="col-md-6"><label class="flbl">Email Address *</label><input type="email" class="fctrl" id="ckEmail" placeholder="you@email.com"/></div>
+                     <div class="col-md-6"><label class="flbl">Phone Number *</label><input type="tel" class="fctrl" id="ckPhone" placeholder="+1 (800) 000-0000"/></div>
+                     <div class="col-md-6"><label class="flbl">ZIP / Postal Code *</label><input type="text" class="fctrl" id="ckZip" placeholder="79101"/></div>
+                     <div class="col-12"><label class="flbl">Street Address *</label><input type="text" class="fctrl" id="ckAddr" placeholder="118 Foundry Road"/></div>
+                     <div class="col-md-6"><label class="flbl">City *</label><input type="text" class="fctrl" id="ckCity" placeholder="Amarillo"/></div>
+                     <div class="col-md-6"><label class="flbl">State *</label><input type="text" class="fctrl" id="ckState" placeholder="TX"/></div>
+                  </div>
+               </div>
+
+               <div class="co-step" id="fflStep" style="display:none;">
+                  <h5><span class="stepnum">2</span>Firearm Transfer</h5>
+                  <div class="ffl-note"><i class="fas fa-circle-info"></i><span>Your order contains one or more firearms. By law, these ship to a licensed FFL dealer near you &mdash; not to your home address. Non-firearm items in this order ship directly to you.</span></div>
+                  <label class="flbl">Preferred FFL Dealer (Name &amp; Address) *</label>
+                  <input type="text" class="fctrl" id="ckFfl" placeholder="e.g. Ace Firearms &amp; Range, 400 Main St, Amarillo TX"/>
+               </div>
+
+               <div class="co-step">
+                  <h5><span class="stepnum" id="payStepNum">2</span>Payment Method</h5>
+                  <div class="pay-methods">
+                     <label class="pay-method active" data-pm="card">
+                        <input type="radio" name="pm" value="card" checked/><i class="fas fa-credit-card"></i>
+                        <div><strong style="color:var(--paper);">Credit / Debit Card</strong><div class="small-note">Visa, Mastercard, Amex</div></div>
+                     </label>
+                     <label class="pay-method" data-pm="paypal">
+                        <input type="radio" name="pm" value="paypal"/><i class="fab fa-paypal"></i>
+                        <div><strong style="color:var(--paper);">PayPal</strong><div class="small-note">Redirect to complete payment</div></div>
+                     </label>
+                     <label class="pay-method" data-pm="financing">
+                        <input type="radio" name="pm" value="financing"/><i class="fas fa-file-invoice-dollar"></i>
+                        <div><strong style="color:var(--paper);">Store Financing</strong><div class="small-note">Subject to approval</div></div>
+                     </label>
+                  </div>
+                  <div class="pay-fields show" id="pf-card">
+                     <div class="row g-3">
+                        <div class="col-12"><label class="flbl">Cardholder Name</label><input type="text" class="fctrl" placeholder="John Doe"/></div>
+                        <div class="col-12"><label class="flbl">Card Number</label><input type="text" class="fctrl" placeholder="1234 5678 9012 3456"/></div>
+                        <div class="col-6"><label class="flbl">Expiry</label><input type="text" class="fctrl" placeholder="MM/YY"/></div>
+                        <div class="col-6"><label class="flbl">CVV</label><input type="text" class="fctrl" placeholder="123"/></div>
+                     </div>
+                  </div>
+                  <div class="pay-fields" id="pf-paypal">
+                     <p class="small-note">You'll be redirected to PayPal to securely complete your payment after placing this order.</p>
+                  </div>
+                  <div class="pay-fields" id="pf-financing">
+                     <p class="small-note">Store financing applications are subject to a soft credit check and approval, processed after checkout.</p>
+                  </div>
+                  <p class="small-note mt-3"><i class="fas fa-lock me-1"></i>This is a front-end demo checkout &mdash; no real payment is processed.</p>
+               </div>
+            </div>
+
+            <div>
+               <div class="order-summary">
+                  <h5 style="margin-bottom:20px;">Order Summary</h5>
+                  <div id="coItems"></div>
+                  <div class="os-row" style="border-top:1px solid var(--line);padding-top:14px;margin-top:6px;"><span>Subtotal</span><span id="coSubtotal"></span></div>
+                  <div class="os-row"><span>Shipping</span><span id="coShipping"></span></div>
+                  <div class="os-row"><span>Tax</span><span id="coTax"></span></div>
+                  <div class="os-row" id="coDiscountRow" style="display:none;color:#7fae62;"><span>Discount</span><span id="coDiscount"></span></div>
+                  <div class="os-row total"><span>Total</span><span id="coTotal"></span></div>
+                  <button class="btn-brass w-100 mt-3" style="justify-content:center;" id="placeOrderBtn"><i class="fas fa-lock"></i>Place Order</button>
+                  <a href="cart.html" class="btn-outline w-100 mt-2" style="justify-content:center;"><i class="fas fa-arrow-left"></i>Back to Cart</a>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <div id="coEmpty" class="empty-state" style="display:none;">
+         <i class="fas fa-cart-shopping"></i>
+         <h4>Your cart is empty</h4>
+         <p class="small-note mb-4">Add something to your cart before checking out.</p>
+         <a href="shop.html" class="btn-brass"><i class="fas fa-bag-shopping"></i>Browse the Catalog</a>
+      </div>
+
+      <div id="coSuccess" class="co-success" style="display:none;">
+         <i class="fas fa-circle-check"></i>
+         <h2 class="stitle">Order Placed!</h2>
+         <p class="sdesc mx-auto mb-2">Thanks for your order. A confirmation has been sent to your email.</p>
+         <p class="small-note mb-4">Order Number: <strong id="orderNumTxt" style="color:var(--brass);"></strong></p>
+         <a href="shop.html" class="btn-brass"><i class="fas fa-bag-shopping"></i>Continue Shopping</a>
+      </div>
+   </div>
+</section>
+
+<footer>
+   <div class="container">
+      <div class="row g-5">
+         <div class="col-lg-4">
+            <div class="fnm">IRON<span>RIDGE</span></div>
+            <p class="fdesc">A licensed FFL dealer supplying firearms, optics, ammunition and tactical gear vetted by our own armorers and range staff.</p>
+            <div class="fsoc"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+         </div>
+         <div class="col-sm-6 col-lg-2">
+            <div class="ftit">Quick Links</div>
+            <ul class="flinks ps-0">
+               <li><a href="index-dark.html"><i class="fas fa-chevron-right"></i>Home</a></li>
+               <li><a href="index-dark.html#about"><i class="fas fa-chevron-right"></i>About Us</a></li>
+               <li><a href="shop.html"><i class="fas fa-chevron-right"></i>Shop</a></li>
+               <li><a href="cart.html"><i class="fas fa-chevron-right"></i>Cart</a></li>
+               <li><a href="contact.html"><i class="fas fa-chevron-right"></i>Contact</a></li>
+            </ul>
+         </div>
+         <div class="col-sm-6 col-lg-2">
+            <div class="ftit">Shop</div>
+            <ul class="flinks ps-0">
+               <li><a href="shop.html?cat=rifles"><i class="fas fa-chevron-right"></i>Rifles</a></li>
+               <li><a href="shop.html?cat=handguns"><i class="fas fa-chevron-right"></i>Handguns</a></li>
+               <li><a href="shop.html?cat=optics"><i class="fas fa-chevron-right"></i>Optics</a></li>
+               <li><a href="shop.html?cat=ammo"><i class="fas fa-chevron-right"></i>Ammunition</a></li>
+               <li><a href="shop.html?cat=apparel"><i class="fas fa-chevron-right"></i>Apparel &amp; Gear</a></li>
+            </ul>
+         </div>
+         <div class="col-lg-4">
+            <div class="ftit">Get In Touch</div>
+            <div class="fci"><div class="fciico"><i class="fas fa-map-marker-alt"></i></div><div class="fciinfo"><strong>Address</strong>118 Foundry Road, Amarillo, TX 79101</div></div>
+            <div class="fci"><div class="fciico"><i class="fas fa-phone-alt"></i></div><div class="fciinfo"><strong>Phone</strong>+1 (800) 552-4790</div></div>
+            <div class="fci"><div class="fciico"><i class="fas fa-envelope"></i></div><div class="fciinfo"><strong>Email</strong>orders@ironridgesupply.com</div></div>
+            <div class="fci"><div class="fciico"><i class="fas fa-clock"></i></div><div class="fciinfo"><strong>Hours</strong>Mon - Sat: 9 AM - 7 PM</div></div>
+         </div>
+      </div>
+   </div>
+   <div class="fbot">
+      <div class="container">
+         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <p>&copy; 2026 <span>Ironridge Supply Co.</span> All Rights Reserved.</p>
+            <div><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Shipping &amp; FFL Policy</a></div>
+         </div>
+      </div>
+   </div>
+</footer>
+<button id="btt"><i class="fas fa-chevron-up"></i></button>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+/* =========================================================
+   IRONRIDGE SUPPLY CO. — shared app logic
+   Product data, cart/wishlist (localStorage), SVG placeholder
+   images (no external image host = nothing fails to load),
+   and common UI wiring (theme toggle, nav, search, toast).
+   ========================================================= */
+
+/* ---------- inline SVG placeholder (no network needed) ---------- */
+function ph(w, h, label, bg, fg) {
+  bg = bg || "20221a"; fg = fg || "ece7d8";
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  var lines = label.split("\n");
+  var lineH = Math.round(h * 0.075);
+  var startY = h / 2 - ((lines.length - 1) * lineH) / 2;
+  var text = lines.map(function (ln, i) {
+    return '<text x="50%" y="' + (startY + i * lineH) + '" dominant-baseline="middle" text-anchor="middle" ' +
+      'font-family="Arial, sans-serif" font-size="' + Math.max(14, Math.round(w * 0.052)) + '" font-weight="700" ' +
+      'letter-spacing="1" fill="#' + fg + '">' + esc(ln.toUpperCase()) + '</text>';
+  }).join("");
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+    '<rect width="100%" height="100%" fill="#' + bg + '"/>' +
+    '<rect x="14" y="14" width="' + (w - 28) + '" height="' + (h - 28) + '" fill="none" stroke="#' + fg + '" stroke-opacity="0.25" stroke-width="2"/>' +
+    text + '</svg>';
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+/* ---------- product catalog ---------- */
+var PRODUCTS = [
+  {
+    id: "p01", title: "AR-15 Patrol Carbine, 16in", cat: "Rifles", catKey: "rifles",
+    price: 1099, oldPrice: 1249, rating: 4.9, reviews: 182, badge: "Bestseller",
+    img: ph(700, 700, "AR-15\nPatrol Carbine"),
+    desc: "Mil-spec 16in carbine-length AR-15 with a nitride-treated bolt carrier group, free-float M-LOK handguard and adjustable stock. Function-tested in-house before sale.",
+    specs: { "Caliber": "5.56 NATO", "Barrel Length": "16 in", "Weight": "6.5 lb", "Capacity": "30-round (1 included)", "Finish": "Nitride BCG / Anodized receiver", "Warranty": "Limited lifetime" },
+    tags: ["Bestseller", "Mil-Spec", "In Stock"]
+  },
+  {
+    id: "p02", title: "Precision Bolt-Action Rifle .308", cat: "Rifles", catKey: "rifles",
+    price: 1389, oldPrice: null, rating: 4.8, reviews: 74, badge: "New",
+    img: ph(700, 700, "Bolt-Action\n.308 Rifle"),
+    desc: "Heavy fluted barrel bolt-action rifle built for long-range accuracy. Adjustable trigger and a stiff composite stock keep groups tight at distance.",
+    specs: { "Caliber": ".308 Winchester", "Barrel Length": "24 in fluted", "Weight": "8.1 lb", "Capacity": "5-round detachable", "Finish": "Cerakote", "Warranty": "Limited lifetime" },
+    tags: ["New", "Long Range"]
+  },
+  {
+    id: "p03", title: "Compact 9mm Carry Pistol", cat: "Handguns", catKey: "handguns",
+    price: 549, oldPrice: null, rating: 4.8, reviews: 140, badge: "New",
+    img: ph(700, 700, "Compact 9mm\nCarry Pistol"),
+    desc: "Striker-fired compact 9mm built for concealed carry — 12+1 capacity, tritium night sights and an optic-ready slide cut.",
+    specs: { "Caliber": "9mm Luger", "Barrel Length": "3.6 in", "Weight": "1.4 lb", "Capacity": "12+1", "Sights": "Tritium night sights", "Warranty": "Limited lifetime" },
+    tags: ["Concealed Carry", "Optic-Ready", "New"]
+  },
+  {
+    id: "p04", title: "Full-Size Service Pistol .45 ACP", cat: "Handguns", catKey: "handguns",
+    price: 699, oldPrice: 779, rating: 4.7, reviews: 58, badge: "Sale",
+    img: ph(700, 700, "Service Pistol\n.45 ACP"),
+    desc: "Duty-grade full-size .45 ACP with an aggressive frame texture and steel three-dot sights. Built for range durability, round after round.",
+    specs: { "Caliber": ".45 ACP", "Barrel Length": "5 in", "Weight": "1.9 lb", "Capacity": "8+1", "Sights": "Steel 3-dot", "Warranty": "Limited lifetime" },
+    tags: ["Duty Grade", "Sale"]
+  },
+  {
+    id: "p05", title: "Enclosed-Emitter Red Dot", cat: "Optics", catKey: "optics",
+    price: 379, oldPrice: 429, rating: 4.9, reviews: 96, badge: "Sale",
+    img: ph(700, 700, "Enclosed Red Dot\nSight"),
+    desc: "Enclosed-emitter red dot built to shrug off debris and weather. 50,000-hour battery life and a durable aluminum housing rated for slide-mounted recoil.",
+    specs: { "Reticle": "2 MOA dot", "Battery Life": "50,000 hrs", "Weight": "3.4 oz", "Mount": "Picatinny / RMR footprint", "Waterproof": "IPX7", "Warranty": "Limited lifetime" },
+    tags: ["Bestseller", "Waterproof", "Pistol/Rifle"]
+  },
+  {
+    id: "p06", title: "1-6x24 LPVO Rifle Scope", cat: "Optics", catKey: "optics",
+    price: 459, oldPrice: null, rating: 4.7, reviews: 41, badge: "New", inStock: false,
+    img: ph(700, 700, "1-6x24\nLPVO Scope"),
+    desc: "Low-power variable optic with an illuminated BDC reticle — fast at 1x for close work, clear enough at 6x for mid-range precision.",
+    specs: { "Magnification": "1-6x", "Objective": "24mm", "Reticle": "Illuminated BDC", "Weight": "18.5 oz", "Mount": "30mm rings (included)", "Warranty": "Limited lifetime" },
+    tags: ["New", "Illuminated"]
+  },
+  {
+    id: "p07", title: "9mm 115gr FMJ — 50rd Box", cat: "Ammunition", catKey: "ammo",
+    price: 16.99, oldPrice: null, rating: 4.7, reviews: 310, badge: null,
+    img: ph(700, 700, "9mm FMJ\n50rd Box"),
+    desc: "Reliable brass-cased 115gr full metal jacket range ammunition. Consistent velocities for practice, qualification and drills.",
+    specs: { "Caliber": "9mm Luger", "Bullet Weight": "115 gr", "Bullet Type": "FMJ", "Casing": "Brass", "Rounds": "50 per box" },
+    tags: ["Range", "Brass-Cased", "In Stock"]
+  },
+  {
+    id: "p08", title: ".223/5.56 55gr FMJ — 20rd Box", cat: "Ammunition", catKey: "ammo",
+    price: 14.49, oldPrice: null, rating: 4.6, reviews: 128, badge: null,
+    img: ph(700, 700, ".223/5.56\n55gr FMJ"),
+    desc: "Standard-pressure 55gr FMJ rifle ammunition, ideal for carbine practice and function testing new builds.",
+    specs: { "Caliber": ".223 Rem / 5.56 NATO", "Bullet Weight": "55 gr", "Bullet Type": "FMJ", "Casing": "Brass", "Rounds": "20 per box" },
+    tags: ["Range", "Brass-Cased"]
+  },
+  {
+    id: "p09", title: "Modular Plate Carrier Vest", cat: "Apparel & Gear", catKey: "apparel",
+    price: 189, oldPrice: 229, rating: 4.8, reviews: 64, badge: "Sale",
+    img: ph(700, 700, "Modular Plate\nCarrier Vest"),
+    desc: "Lightweight modular plate carrier with MOLLE webbing, quick-release side buckles and cummerbund sizing to fit 10x12 armor plates (sold separately).",
+    specs: { "Fits Plates": "10x12 in", "Weight (unloaded)": "2.1 lb", "Material": "500D Cordura", "Sizing": "Adjustable, one-size", "Color": "Ranger Green" },
+    tags: ["MOLLE", "Adjustable", "Sale"]
+  },
+  {
+    id: "p10", title: "Ripstop Tactical Pants", cat: "Apparel & Gear", catKey: "apparel",
+    price: 79, oldPrice: null, rating: 4.6, reviews: 87, badge: null,
+    img: ph(700, 700, "Ripstop\nTactical Pants"),
+    desc: "Reinforced ripstop pants with articulated knees and six-pocket MOLLE-compatible layout. Built for range days and everyday carry alike.",
+    specs: { "Material": "Ripstop cotton/poly blend", "Fit": "Regular, tapered leg", "Pockets": "6, MOLLE-compatible", "Care": "Machine washable" },
+    tags: ["Everyday Carry", "Durable"]
+  },
+  {
+    id: "p11", title: "3-Day Tactical Range Backpack", cat: "Accessories", catKey: "accessories",
+    price: 94, oldPrice: null, rating: 4.9, reviews: 118, badge: "Bestseller",
+    img: ph(700, 700, "Tactical Range\nBackpack"),
+    desc: "Rugged 34-liter pack with padded laptop sleeve, hydration compatibility and MOLLE exterior for modular pouch attachment — built for range days and travel alike.",
+    specs: { "Capacity": "34 liters", "Weight": "3.2 lb", "Material": "1000D Nylon", "Compatibility": "Hydration bladder, MOLLE" },
+    tags: ["34L", "MOLLE", "Bestseller"]
+  },
+  {
+    id: "p12", title: "OWB Kydex Holster", cat: "Accessories", catKey: "accessories",
+    price: 59, oldPrice: null, rating: 4.7, reviews: 73, badge: null,
+    img: ph(700, 700, "OWB Kydex\nHolster"),
+    desc: "Custom-molded outside-the-waistband holster with adjustable retention and cant. Compatible with most optic-equipped slides.",
+    specs: { "Material": "0.08in Kydex", "Retention": "Adjustable", "Cant": "0-15 degrees adjustable", "Optic Cut": "Yes" },
+    tags: ["Optic-Ready", "Adjustable"]
+  },
+  {
+    id: "p13", title: "Universal Rifle Cleaning Kit", cat: "Accessories", catKey: "accessories",
+    price: 39, oldPrice: 49, rating: 4.8, reviews: 152, badge: "Sale",
+    img: ph(700, 700, "Rifle Cleaning\nKit"),
+    desc: "All-in-one cleaning kit with brass rods, bore brushes and solvent for calibers from .17 to 12 gauge. Comes in a compact carry case.",
+    specs: { "Caliber Range": ".17 to 12 gauge", "Case": "Hard-shell compact", "Includes": "Rods, brushes, solvent, patches" },
+    tags: ["Maintenance", "Sale"]
+  },
+  {
+    id: "p14", title: "Reflex Sight Magnifier, 3x", cat: "Optics", catKey: "optics",
+    price: 219, oldPrice: null, rating: 4.5, reviews: 33, badge: null,
+    img: ph(700, 700, "3x Reflex\nMagnifier"),
+    desc: "Flip-to-side 3x magnifier pairs with any red dot for extended-range engagement without losing your close-range speed.",
+    specs: { "Magnification": "3x", "Mount": "Flip-to-side, Picatinny", "Weight": "10.5 oz", "Eye Relief": "2.5 in" },
+    tags: ["Magnifier", "Flip-Mount"]
+  }
+];
+
+function getProduct(id) {
+  var p = PRODUCTS.find(function (p) { return p.id === id; });
+  if (p && p.inStock === undefined) p.inStock = true;
+  return p;
+}
+function similarProducts(product, count) {
+  count = count || 4;
+  return PRODUCTS.filter(function (p) { return p.catKey === product.catKey && p.id !== product.id; }).slice(0, count);
+}
+function fmt(n) { return "$" + n.toFixed(n % 1 === 0 ? 0 : 2); }
+function starsHtml(rating) {
+  var full = Math.floor(rating), half = rating % 1 >= 0.5;
+  var h = "";
+  for (var i = 0; i < full; i++) h += '<i class="fas fa-star"></i>';
+  if (half) h += '<i class="fas fa-star-half-alt"></i>';
+  for (var j = full + (half ? 1 : 0); j < 5; j++) h += '<i class="far fa-star"></i>';
+  return h;
+}
+
+/* ---------- cart & wishlist (localStorage) ---------- */
+var Store = {
+  get: function (key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } },
+  set: function (key, val) { localStorage.setItem(key, JSON.stringify(val)); },
+  cart: function () { return Store.get("ironridge_cart"); },
+  wishlist: function () { return Store.get("ironridge_wishlist"); },
+  addToCart: function (id, qty) {
+    var c = Store.cart(); c[id] = (c[id] || 0) + (qty || 1); Store.set("ironridge_cart", c); updateNavBadges(); return c;
+  },
+  setQty: function (id, qty) {
+    var c = Store.cart();
+    if (qty <= 0) { delete c[id]; } else { c[id] = qty; }
+    Store.set("ironridge_cart", c); updateNavBadges(); return c;
+  },
+  removeFromCart: function (id) { var c = Store.cart(); delete c[id]; Store.set("ironridge_cart", c); updateNavBadges(); return c; },
+  clearCart: function () { Store.set("ironridge_cart", {}); updateNavBadges(); },
+  toggleWishlist: function (id) {
+    var w = Store.wishlist();
+    if (w[id]) { delete w[id]; } else { w[id] = true; }
+    Store.set("ironridge_wishlist", w); updateNavBadges(); return !!w[id];
+  },
+  isWishlisted: function (id) { return !!Store.wishlist()[id]; },
+  cartCount: function () { var c = Store.cart(), n = 0; for (var k in c) n += c[k]; return n; },
+  wishlistCount: function () { return Object.keys(Store.wishlist()).length; },
+  cartItems: function () {
+    var c = Store.cart(), items = [];
+    for (var id in c) { var p = getProduct(id); if (p) items.push({ product: p, qty: c[id] }); }
+    return items;
+  }
+};
+
+function updateNavBadges() {
+  document.querySelectorAll(".js-cart-count").forEach(function (el) {
+    var n = Store.cartCount(); el.textContent = n; el.style.display = n > 0 ? "flex" : "none";
+  });
+  document.querySelectorAll(".js-wish-count").forEach(function (el) {
+    var n = Store.wishlistCount(); el.textContent = n; el.style.display = n > 0 ? "flex" : "none";
+  });
+}
+
+function showToast(msg, icon) {
+  var t = document.getElementById("toast");
+  if (!t) return;
+  t.innerHTML = '<i class="fas ' + (icon || "fa-check-circle") + '"></i><span>' + msg + "</span>";
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- render helpers ---------- */
+function productCardHtml(p) {
+  var wished = Store.isWishlisted(p.id);
+  var inStock = p.inStock !== false;
+  var badge = !inStock ? '<div class="pbdg" style="background:#6b6b63;">Out of Stock</div>' : (p.badge ? '<div class="pbdg' + (p.badge === "New" ? " new" : "") + '">' + p.badge + "</div>" : "");
+  var priceHtml = fmt(p.price) + (p.oldPrice ? ' <small>' + fmt(p.oldPrice) + "</small>" : "");
+  return (
+    '<div class="col-sm-6 col-lg-4 pwrap" data-c="' + p.catKey + '">' +
+    '<div class="pcard">' +
+    '<div class="pimg">' + badge +
+    '<div class="pwish' + (wished ? " active" : "") + '" data-wish="' + p.id + '" title="Wishlist"><i class="' + (wished ? "fas" : "far") + ' fa-heart"></i></div>' +
+    '<a href="product.html?id=' + p.id + '"><img src="' + p.img + '" alt="' + p.title + '"/></a>' +
+    "</div>" +
+    '<div class="pbody">' +
+    '<div class="pcat">' + p.cat + "</div>" +
+    '<div class="ptit"><a href="product.html?id=' + p.id + '">' + p.title + "</a></div>" +
+    '<div class="pdesc">' + p.desc.slice(0, 70) + "&hellip;</div>" +
+    '<div class="pfoot"><div><div class="pprice">' + priceHtml + '</div><div class="pstars">' + starsHtml(p.rating) + " (" + p.reviews + ')</div></div>' +
+    (inStock
+      ? '<button class="padd" data-addcart="' + p.id + '" title="Add to Cart"><i class="fas fa-plus"></i></button>'
+      : '<button class="padd" disabled style="opacity:.4;cursor:not-allowed;" title="Out of Stock"><i class="fas fa-ban"></i></button>') +
+    "</div></div></div></div>"
+  );
+}
+
+/* ---------- reviews (localStorage, per product) ---------- */
+var SAMPLE_REVIEWS = {
+  _default: [
+    { name: "J. Alvarez", rating: 5, date: "2026-05-02", comment: "Exactly as described. Function-checked before it shipped, you can tell." },
+    { name: "K. Bennett", rating: 4, date: "2026-04-18", comment: "Great value for the price. Took a star off only because shipping took an extra day." },
+    { name: "R. Chen", rating: 5, date: "2026-03-27", comment: "Second purchase from Ironridge. Staff answered every question before I bought." },
+    { name: "T. Douglas", rating: 4, date: "2026-02-11", comment: "Solid build quality. Would recommend to a friend at the range." }
+  ]
+};
+function getReviews(id) {
+  var custom = Store.get("ironridge_reviews_" + id);
+  var stored = (custom && custom.list) ? custom.list : [];
+  return (SAMPLE_REVIEWS[id] || SAMPLE_REVIEWS._default).concat(stored);
+}
+function addReview(id, review) {
+  var key = "ironridge_reviews_" + id;
+  var data = Store.get(key);
+  if (!data.list) data.list = [];
+  data.list.unshift(review);
+  Store.set(key, data);
+}
+function ratingBreakdown(reviews) {
+  var counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  reviews.forEach(function (r) { counts[Math.round(r.rating)] = (counts[Math.round(r.rating)] || 0) + 1; });
+  var total = reviews.length || 1;
+  var out = {};
+  for (var k in counts) out[k] = Math.round((counts[k] / total) * 100);
+  return out;
+}
+
+/* ---------- promo codes (sessionStorage, shared cart+checkout) ---------- */
+var PROMO_CODES = { "IRON10": 0.10, "RANGE15": 0.15 };
+function getPromo() { try { return JSON.parse(sessionStorage.getItem("ironridge_promo")) || null; } catch (e) { return null; } }
+function setPromo(code) {
+  code = (code || "").toUpperCase().trim();
+  if (PROMO_CODES[code]) { sessionStorage.setItem("ironridge_promo", JSON.stringify({ code: code, pct: PROMO_CODES[code] })); return PROMO_CODES[code]; }
+  return null;
+}
+function clearPromo() { sessionStorage.removeItem("ironridge_promo"); }
+function orderNumber() { return "IR-" + Math.floor(100000 + Math.random() * 899999); }
+
+function wireProductGridEvents(root) {
+  (root || document).querySelectorAll("[data-wish]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var id = btn.getAttribute("data-wish");
+      var now = Store.toggleWishlist(id);
+      btn.classList.toggle("active", now);
+      btn.querySelector("i").className = (now ? "fas" : "far") + " fa-heart";
+      showToast(now ? "Added to wishlist" : "Removed from wishlist", "fa-heart");
+    });
+  });
+  (root || document).querySelectorAll("[data-addcart]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var id = btn.getAttribute("data-addcart");
+      Store.addToCart(id, 1);
+      var p = getProduct(id);
+      showToast((p ? p.title : "Item") + " added to cart", "fa-bag-shopping");
+    });
+  });
+}
+
+/* ---------- common page wiring ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  updateNavBadges();
+
+  // theme toggle
+  var themeBtn = document.getElementById("themeToggle");
+  if (themeBtn) {
+    function syncIcon() {
+      var light = document.documentElement.classList.contains("light-theme");
+      themeBtn.innerHTML = light ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+    }
+    syncIcon();
+    themeBtn.addEventListener("click", function () {
+      document.documentElement.classList.toggle("light-theme");
+      localStorage.setItem("ironridge_theme", document.documentElement.classList.contains("light-theme") ? "light" : "dark");
+      syncIcon();
+    });
+  }
+
+  // search overlay
+  var searchOv = document.getElementById("searchOv");
+  var navSearchBtn = document.getElementById("navSearchBtn");
+  var searchClose = document.getElementById("searchClose");
+  if (navSearchBtn && searchOv) navSearchBtn.addEventListener("click", function () { searchOv.classList.add("show"); });
+  if (searchClose && searchOv) searchClose.addEventListener("click", function () { searchOv.classList.remove("show"); });
+  document.querySelectorAll(".sovcat").forEach(function (c) {
+    c.addEventListener("click", function () {
+      document.querySelectorAll(".sovcat").forEach(function (x) { x.classList.remove("active"); });
+      c.classList.add("active");
+    });
+  });
+  document.querySelectorAll(".ttag2, .sovcat").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var input = document.getElementById("searchInput");
+      var q = el.getAttribute("data-cat") || el.textContent.trim();
+      if (input) input.value = el.getAttribute("data-cat") ? "" : q;
+      window.location.href = "shop.html" + (el.getAttribute("data-cat") ? "?cat=" + el.getAttribute("data-cat") : "?q=" + encodeURIComponent(q));
+    });
+  });
+
+  // back to top
+  var btt = document.getElementById("btt");
+  if (btt) {
+    window.addEventListener("scroll", function () { btt.classList.toggle("show", window.scrollY > 400); });
+    btt.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  }
+
+  // generic product grid wiring (shop / home / similar products all use same markup)
+  wireProductGridEvents(document);
+});
+
+
+</script>
+<script>
+
+
+function money(n){ return '$' + n.toFixed(2); }
+var items = Store.cartItems();
+
+if (!items.length){
+  document.getElementById('coFull').style.display='none';
+  document.getElementById('coEmpty').style.display='block';
+} else {
+  var hasFirearm = items.some(function(it){ return it.product.catKey==='rifles' || it.product.catKey==='handguns'; });
+  if (hasFirearm){ document.getElementById('fflStep').style.display='block'; document.getElementById('payStepNum').textContent='3'; }
+
+  document.getElementById('coItems').innerHTML = items.map(function(it){
+    return '<div class="order-item-row"><span>'+it.product.title+' <span class="qi">&times;'+it.qty+'</span></span><span>'+money(it.product.price*it.qty)+'</span></div>';
+  }).join('');
+
+  var subtotal = items.reduce(function(s,it){ return s + it.product.price*it.qty; }, 0);
+  var shipping = subtotal >= 200 ? 0 : 9.99;
+  var tax = subtotal * 0.07;
+  var promo = getPromo();
+  var discount = promo ? subtotal * promo.pct : 0;
+  var total = Math.max(0, subtotal + shipping + tax - discount);
+
+  document.getElementById('coSubtotal').textContent = money(subtotal);
+  document.getElementById('coShipping').textContent = shipping === 0 ? 'FREE' : money(shipping);
+  document.getElementById('coTax').textContent = money(tax);
+  if (promo){ document.getElementById('coDiscountRow').style.display='flex'; document.getElementById('coDiscount').textContent = '-'+money(discount); }
+  document.getElementById('coTotal').textContent = money(total);
+
+  document.querySelectorAll('.pay-method').forEach(function(pm){
+    pm.addEventListener('click', function(){
+      document.querySelectorAll('.pay-method').forEach(function(x){x.classList.remove('active');});
+      document.querySelectorAll('.pay-fields').forEach(function(x){x.classList.remove('show');});
+      pm.classList.add('active'); pm.querySelector('input').checked = true;
+      document.getElementById('pf-'+pm.dataset.pm).classList.add('show');
+    });
+  });
+
+  document.getElementById('placeOrderBtn').addEventListener('click', function(){
+    var required = ['ckName','ckEmail','ckPhone','ckZip','ckAddr','ckCity','ckState'];
+    var missing = required.some(function(id){ return !document.getElementById(id).value.trim(); });
+    if (hasFirearm && !document.getElementById('ckFfl').value.trim()) missing = true;
+    if (missing){ showToast('Please fill in all required fields','fa-circle-exclamation'); return; }
+    var newOrderNum = orderNumber();
+    document.getElementById('orderNumTxt').textContent = newOrderNum;
+
+    // persist the order so it shows up in the admin panel (Orders + Payments)
+    try {
+      var activePM = document.querySelector('input[name="pm"]:checked');
+      var order = {
+        id: newOrderNum,
+        customerName: document.getElementById('ckName').value.trim(),
+        email: document.getElementById('ckEmail').value.trim(),
+        items: items.map(function(it){ return { id: it.product.id, title: it.product.title, qty: it.qty, price: it.product.price }; }),
+        subtotal: subtotal, shipping: shipping, tax: tax, total: total,
+        status: 'Processing',
+        paymentMethod: activePM ? activePM.value : 'card',
+        paymentStatus: 'Paid',
+        hasFirearm: hasFirearm,
+        fflDealer: hasFirearm ? document.getElementById('ckFfl').value.trim() : null,
+        date: new Date().toISOString().slice(0,10)
+      };
+      var existing = JSON.parse(localStorage.getItem('ironridge_orders') || '[]');
+      existing.unshift(order);
+      localStorage.setItem('ironridge_orders', JSON.stringify(existing));
+    } catch (e) {}
+
+    document.getElementById('coFull').style.display = 'none';
+    document.getElementById('coSuccess').style.display = 'block';
+    Store.clearCart(); clearPromo();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+}
+
+</script>
+</body>
+</html>
