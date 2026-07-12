@@ -634,6 +634,18 @@ body.admin{overflow-x:hidden;}
 .upload-preview-remove{background:transparent;border:1px solid var(--line);color:var(--paper-dim);width:32px;height:32px;flex-shrink:0;}
 .upload-preview-remove:hover{border-color:var(--rust);color:var(--rust);}
 
+/* multi-image gallery grid */
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px;}
+.img-tile{position:relative;aspect-ratio:1;border:1px solid var(--line);overflow:hidden;background:var(--bg2);}
+.img-tile img{width:100%;height:100%;object-fit:cover;}
+.img-tile .img-cover-badge{position:absolute;top:5px;left:5px;background:var(--brass);color:#14150f;font-family:var(--font-m);font-size:.6rem;text-transform:uppercase;padding:2px 7px;letter-spacing:.5px;}
+.img-tile .img-tile-actions{position:absolute;inset:0;background:rgba(10,11,7,.55);display:flex;align-items:center;justify-content:center;gap:6px;opacity:0;transition:.2s;}
+.img-tile:hover .img-tile-actions{opacity:1;}
+.img-tile-actions button{width:28px;height:28px;background:var(--panel);border:1px solid var(--line);color:var(--paper);font-size:.7rem;}
+.img-tile-actions button:hover{border-color:var(--brass);color:var(--brass);}
+.img-tile-actions button.remove:hover{border-color:var(--rust);color:var(--rust);}
+.img-tile-actions button.star.active,.img-tile-actions button.star:hover{border-color:var(--brass);color:var(--brass);}
+
 @media (max-width:900px){
   .admin-sidebar{position:fixed;left:-260px;top:0;box-shadow:0 0 40px rgba(0,0,0,.5);}
   .admin-sidebar.open{left:0;}
@@ -723,25 +735,15 @@ body.admin{overflow-x:hidden;}
          <input type="hidden" id="fId"/>
          <div class="row g-3">
             <div class="col-12">
-               <label class="flbl">Product Image</label>
-               <input type="hidden" id="fImg"/>
-               <div id="uploadZoneWrap">
-                  <label class="upload-zone" id="uploadZone">
-                     <i class="fas fa-cloud-arrow-up"></i>
-                     <p>Click to upload or drag an image here</p>
-                     <small>PNG or JPG, up to ~2MB. Square images work best.</small>
-                     <input type="file" accept="image/png,image/jpeg,image/webp" id="fImgFile"/>
-                  </label>
-                  <div class="upload-preview" id="uploadPreview" style="display:none;">
-                     <img id="uploadPreviewImg" src="" alt=""/>
-                     <div class="upload-preview-info">
-                        <strong id="uploadPreviewName">image.jpg</strong>
-                        <span class="small-note" id="uploadPreviewSize"></span>
-                     </div>
-                     <button type="button" class="upload-preview-remove" id="removeUpload" title="Remove image"><i class="fas fa-trash"></i></button>
-                  </div>
-               </div>
-               <p class="small-note" style="margin-top:8px;">No image? We&rsquo;ll auto-generate a placeholder graphic until you upload one.</p>
+               <label class="flbl">Product Images</label>
+               <label class="upload-zone" id="uploadZone">
+                  <i class="fas fa-cloud-arrow-up"></i>
+                  <p>Click to upload or drag images here</p>
+                  <small>PNG, JPG or WEBP, up to ~2.5MB each. Add as many as you like &mdash; the first (or starred) image is used as the cover.</small>
+                  <input type="file" accept="image/png,image/jpeg,image/webp" id="fImgFile" multiple/>
+               </label>
+               <div class="img-grid" id="imgGrid"></div>
+               <p class="small-note" style="margin-top:8px;">No images? We&rsquo;ll auto-generate a placeholder graphic until you upload one.</p>
             </div>
             <div class="col-12"><label class="flbl">Product Title *</label><input type="text" class="fctrl" id="fTitle" placeholder="AR-15 Patrol Carbine, 16in"/></div>
             <div class="col-md-6"><label class="flbl">Category *</label><select class="fctrl" id="fCat"></select></div>
@@ -1094,40 +1096,55 @@ function populateCatSelects(selectedCat, selectedSub){
   fillSubs();
 }
 
-function setUploadPreview(dataUrl, filename, sizeLabel){
-  document.getElementById('fImg').value = dataUrl || '';
-  var wrapZone = document.getElementById('uploadZone');
-  var preview = document.getElementById('uploadPreview');
-  if(dataUrl){
-    wrapZone.style.display = 'none';
-    preview.style.display = 'flex';
-    document.getElementById('uploadPreviewImg').src = dataUrl;
-    document.getElementById('uploadPreviewName').textContent = filename || 'Uploaded image';
-    document.getElementById('uploadPreviewSize').textContent = sizeLabel || '';
-  } else {
-    wrapZone.style.display = 'block';
-    preview.style.display = 'none';
-  }
+var currentImages = []; // [{url, name}], index 0 is always the cover image
+
+function renderImgGrid(){
+  var grid = document.getElementById('imgGrid');
+  grid.innerHTML = currentImages.map(function(img, i){
+    return '<div class="img-tile">' +
+      (i===0 ? '<span class="img-cover-badge">Cover</span>' : '') +
+      '<img src="'+img.url+'" alt=""/>' +
+      '<div class="img-tile-actions">' +
+        (i!==0 ? '<button type="button" class="star" data-star="'+i+'" title="Make cover image"><i class="fas fa-star"></i></button>' : '') +
+        '<button type="button" class="remove" data-removeimg="'+i+'" title="Remove"><i class="fas fa-trash"></i></button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  grid.querySelectorAll('[data-star]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = parseInt(b.dataset.star, 10);
+      var img = currentImages.splice(i, 1)[0];
+      currentImages.unshift(img);
+      renderImgGrid();
+    });
+  });
+  grid.querySelectorAll('[data-removeimg]').forEach(function(b){
+    b.addEventListener('click', function(){
+      currentImages.splice(parseInt(b.dataset.removeimg, 10), 1);
+      renderImgGrid();
+    });
+  });
 }
 
-function handleImageFile(file){
-  if(!file) return;
-  if(file.size > 2.5 * 1024 * 1024){ showToast('Image is too large — please use something under 2.5MB', 'fa-circle-exclamation'); return; }
-  var reader = new FileReader();
-  reader.onload = function(e){
-    setUploadPreview(e.target.result, file.name, (file.size/1024).toFixed(0)+' KB');
-  };
-  reader.readAsDataURL(file);
+function handleImageFiles(fileList){
+  Array.prototype.slice.call(fileList).forEach(function(file){
+    if(file.size > 2.5 * 1024 * 1024){ showToast('"'+file.name+'" is too large (max 2.5MB) — skipped', 'fa-circle-exclamation'); return; }
+    var reader = new FileReader();
+    reader.onload = function(e){
+      currentImages.push({ url: e.target.result, name: file.name });
+      renderImgGrid();
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
-document.getElementById('fImgFile').addEventListener('change', function(e){ handleImageFile(e.target.files[0]); });
-document.getElementById('removeUpload').addEventListener('click', function(){ setUploadPreview(null); document.getElementById('fImgFile').value=''; });
+document.getElementById('fImgFile').addEventListener('change', function(e){ handleImageFiles(e.target.files); e.target.value=''; });
 var uploadZone = document.getElementById('uploadZone');
 uploadZone.addEventListener('dragover', function(e){ e.preventDefault(); uploadZone.classList.add('drag'); });
 uploadZone.addEventListener('dragleave', function(){ uploadZone.classList.remove('drag'); });
 uploadZone.addEventListener('drop', function(e){
   e.preventDefault(); uploadZone.classList.remove('drag');
-  if(e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+  if(e.dataTransfer.files && e.dataTransfer.files.length) handleImageFiles(e.dataTransfer.files);
 });
 
 function openModal(product){
@@ -1145,8 +1162,10 @@ function openModal(product){
   document.getElementById('fStatus').value = product ? product.status : 'active';
   populateCatSelects(product ? product.catKey : cats[0].id, product ? product.subKey : null);
   document.getElementById('fImgFile').value = '';
-  // uploadedImage flags whether the current image is a real upload (vs an auto-generated placeholder)
-  setUploadPreview(product && product.uploadedImage ? product.img : null, 'Current image');
+  currentImages = (product && product.images && product.images.length)
+    ? product.images.map(function(url){ return { url: url, name: 'Current image' }; })
+    : [];
+  renderImgGrid();
   document.getElementById('productModal').classList.add('show');
 }
 
@@ -1162,10 +1181,7 @@ document.getElementById('saveProduct').addEventListener('click', function(){
   var id = document.getElementById('fId').value || uid('p');
   var oldPriceVal = document.getElementById('fOldPrice').value;
 
-  // single source of truth: is there an image showing in the preview right now?
-  var hasImage = document.getElementById('uploadPreview').style.display !== 'none';
-  var finalImg = hasImage ? document.getElementById('uploadPreviewImg').src : ph(240, 240, title.split(',')[0]);
-
+  var imageUrls = currentImages.map(function(i){ return i.url; });
   var product = {
     id: id, title: title,
     catKey: document.getElementById('fCat').value,
@@ -1178,8 +1194,9 @@ document.getElementById('saveProduct').addEventListener('click', function(){
     isNew: document.getElementById('fNew').checked,
     isFeatured: document.getElementById('fFeatured').checked,
     status: document.getElementById('fStatus').value,
-    img: finalImg,
-    uploadedImage: hasImage
+    images: imageUrls,
+    img: imageUrls[0] || ph(240, 240, title.split(',')[0]),
+    uploadedImage: imageUrls.length > 0
   };
   upsertProduct(product);
   document.getElementById('productModal').classList.remove('show');
